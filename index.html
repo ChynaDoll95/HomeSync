@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeSync 💛</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --cream:#fffaf5;
+  --paper:#ffffff;
+  --ink:#3d3a38;
+  --muted:#8c8580;
+  --line:#eee5de;
+  --pink:#f6dce8;
+  --lavender:#e6def8;
+  --blue:#dceefa;
+  --green:#dceedd;
+  --yellow:#fff0c9;
+  --peach:#f9dfd1;
+  --purple:#8068b3;
+  --shadow:0 8px 25px rgba(80,65,55,.08);
+}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#fffaf5 0%,#f7f3ef 100%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+}
+
+button,input,select,textarea{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+/* HEADER */
+
+header{
+  background:rgba(255,255,255,.94);
+  padding:22px 18px 18px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+}
+
+.logo-house{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  background:var(--lavender);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  box-shadow:0 4px 12px rgba(100,80,130,.12);
+}
+
+header h1{
+  margin:0;
+  font-size:29px;
+  letter-spacing:-.7px;
+}
+
+header p{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* NAVIGATION */
+
+nav{
+  display:flex;
+  gap:7px;
+  padding:11px 12px;
+  background:rgba(255,255,255,.96);
+  position:sticky;
+  top:0;
+  z-index:20;
+  overflow-x:auto;
+  border-bottom:1px solid var(--line);
+  scrollbar-width:none;
+}
+
+nav::-webkit-scrollbar{
+  display:none;
+}
+
+nav button{
+  border:0;
+  background:#f3efeb;
+  color:#69625d;
+  padding:10px 15px;
+  border-radius:20px;
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+nav button.active{
+  background:#5f536d;
+  color:white;
+  box-shadow:0 4px 10px rgba(95,83,109,.2);
+}
+
+/* MAIN */
+
+main{
+  width:100%;
+  max-width:820px;
+  margin:auto;
+  padding:18px 14px 50px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* DASHBOARD */
+
+.hero{
+  background:linear-gradient(135deg,#eee5fa,#fff1df);
+  border-radius:27px;
+  padding:23px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"✦";
+  position:absolute;
+  right:22px;
+  top:14px;
+  font-size:28px;
+  opacity:.35;
+}
+
+.hero h2{
+  margin:0 0 5px;
+  font-size:23px;
+}
+
+.hero p{
+  margin:0;
+  color:#746c67;
+  font-size:14px;
+}
+
+.date-pill{
+  display:inline-block;
+  margin-top:15px;
+  background:rgba(255,255,255,.7);
+  padding:8px 12px;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* CARDS */
+
+.card{
+  background:var(--paper);
+  border:1px solid rgba(230,220,213,.75);
+  border-radius:23px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+}
+
+.card-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.card-title h3{
+  margin:0;
+  font-size:17px;
+}
+
+.card-title span{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* FAMILY CARDS */
+
+.family-card{
+  border-radius:21px;
+  padding:16px;
+  margin-bottom:12px;
+}
+
+.family-card.ivory{
+  background:linear-gradient(135deg,#fff,#fff1f7);
+  border:1px solid #f4dbe7;
+}
+
+.family-card.michael{
+  background:linear-gradient(135deg,#fff,#edf7ff);
+  border:1px solid #dcecf8;
+}
+
+.family-name{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+/* EVENTS */
+
+.event{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #f0ebe7;
+}
+
+.event:last-child{
+  border-bottom:0;
+}
+
+.event-time{
+  min-width:66px;
+  font-weight:800;
+  font-size:13px;
+  color:#635b57;
+}
+
+.event-icon{
+  width:38px;
+  height:38px;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f3eee9;
+  flex-shrink:0;
+}
+
+.event-info{
+  flex:1;
+}
+
+.event-name{
+  font-weight:700;
+  font-size:14px;
+}
+
+.event-person{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:2px;
+}
+
+/* TASKS */
+
+.task{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:11px 3px;
+  border-bottom:1px solid #f2ece8;
+}
+
+.task:last-child{
+  border-bottom:0;
+}
+
+.task input{
+  appearance:none;
+  width:22px;
+  height:22px;
+  border:2px solid #d7cec7;
+  border-radius:8px;
+  background:white;
+  position:relative;
+  flex-shrink:0;
+}
+
+.task input:checked{
+  background:#8273a0;
+  border-color:#8273a0;
+}
+
+.task input:checked:after{
+  content:"✓";
+  color:white;
+  position:absolute;
+  font-size:14px;
+  left:4px;
+  top:0px;
+  font-weight:bold;
+}
+
+.task.done span{
+  text-decoration:line-through;
+  color:#aaa;
+}
+
+/* CALENDAR */
+
+.calendar-card{
+  background:white;
+  border-radius:25px;
+  padding:17px;
+  box-shadow:var(--shadow);
+}
+
+.calendar-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.month-title{
+  text-align:center;
+  font-size:20px;
+  font-weight:850;
+}
+
+.month-subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:2px;
+}
+
+.circle-button{
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:#f3efeb;
+  color:#5f5853;
+  font-size:21px;
+}
+
+.add-button{
+  border:0;
+  background:#5f536d;
+  color:white;
+  padding:11px 15px;
+  border-radius:14px;
+  font-weight:700;
+  box-shadow:0 5px 12px rgba(95,83,109,.18);
+}
+
+.weekdays,
+.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+
+.weekdays div{
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  color:#9a928d;
+  padding:5px 0;
+}
+
+.day{
+  min-height:77px;
+  background:#fcfaf8;
+  border:1px solid #f0e9e4;
+  border-radius:12px;
+  padding:6px;
+  overflow:hidden;
+  transition:.15s;
+}
+
+.day:hover{
+  background:#f7f2ee;
+}
+
+.day.muted{
+  opacity:.35;
+}
+
+.day.today{
+  border:2px solid #8976a8;
+  background:#fbf8ff;
+}
+
+.day-number{
+  font-size:12px;
+  font-weight:850;
+  margin-bottom:3px;
+}
+
+.event-dot{
+  border-radius:6px;
+  padding:3px 4px;
+  margin-top:3px;
+  font-size:8px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-weight:700;
+}
+
+.event-dot.ivory{
+  background:var(--pink);
+}
+
+.event-dot.michael{
+  background:var(--blue);
+}
+
+.event-dot.mom{
+  background:var(--lavender);
+}
+
+.event-dot.dad{
+  background:var(--green);
+}
+
+.event-dot.family{
+  background:var(--yellow);
+}
+
+.calendar-add{
+  display:flex;
+  justify-content:flex-end;
+  margin:13px 0;
+}
+
+/* UPCOMING */
+
+.upcoming-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #f0ebe7;
+}
+
+.upcoming-item:last-child{
+  border-bottom:0;
+}
+
+.upcoming-date{
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  background:#f4eee9;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.upcoming-date strong{
+  font-size:15px;
+}
+
+.upcoming-date small{
+  font-size:9px;
+  color:var(--muted);
+}
+
+.upcoming-info{
+  flex:1;
+}
+
+.upcoming-info strong{
+  font-size:14px;
+}
+
+.upcoming-info small{
+  display:block;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.edit-button{
+  border:0;
+  background:#f1ece8;
+  padding:8px 10px;
+  border-radius:10px;
+  font-size:11px;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(53,46,42,.42);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:100;
+  backdrop-filter:blur(3px);
+}
+
+.modal.open{
+  display:flex;
+}
+
+.modal-box{
+  background:#fff;
+  width:100%;
+  max-width:650px;
+  max-height:92vh;
+  overflow-y:auto;
+  border-radius:27px 27px 0 0;
+  padding:22px;
+  box-shadow:0 -10px 35px rgba(0,0,0,.15);
+}
+
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.modal-header h2{
+  margin:0;
+  font-size:21px;
+}
+
+.close{
+  border:0;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#f2eeeb;
+  font-size:18px;
+}
+
+.form-label{
+  display:block;
+  font-size:12px;
+  font-weight:800;
+  margin:13px 0 6px;
+}
+
+input[type=text],
+input[type=date],
+input[type=time],
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #ded6d0;
+  border-radius:13px;
+  background:#fff;
+  outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:#9a8ab8;
+  box-shadow:0 0 0 3px rgba(154,138,184,.12);
+}
+
+textarea{
+  min-height:80px;
+  resize:vertical;
+}
+
+.people{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+
+.person-option{
+  padding:11px;
+  border:1px solid #e1d9d3;
+  border-radius:13px;
+  background:#fff;
+  font-size:13px;
+}
+
+.person-option:has(input:checked){
+  background:#f5f0fb;
+  border-color:#aa9ac6;
+}
+
+.modal-actions{
+  display:flex;
+  gap:9px;
+  margin-top:18px;
+}
+
+.modal-actions button{
+  flex:1;
+  border:0;
+  padding:13px;
+  border-radius:14px;
+  font-weight:750;
+}
+
+.cancel{
+  background:#eeeae6;
+}
+
+.save{
+  background:#5f536d;
+  color:white;
+}
+
+/* MEALS */
+
+.meal{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 0;
+  border-bottom:1px solid #eee8e3;
+}
+
+.meal:last-child{
+  border-bottom:0;
+}
+
+.meal-day{
+  width:45px;
+  height:45px;
+  border-radius:14px;
+  background:var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+}
+
+.meal-info{
+  font-weight:700;
+}
+
+/* EMPTY */
+
+.empty{
+  text-align:center;
+  padding:22px 10px;
+  color:#99918b;
+  font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px){
+
+main{
+  padding:14px 11px 40px;
+}
+
+.hero{
+  padding:20px;
+}
+
+.day{
+  min-height:62px;
+}
+
+.event-dot{
+  font-size:7px;
+}
+
+.month-title{
+  font-size:18px;
+}
+
+.calendar-card{
+  padding:12px 8px;
+}
+
+.weekdays,.days{
+  gap:3px;
+}
+
+.people{
+  grid-template-columns:1fr 1fr;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<div class="logo-house">
+🏠
+</div>
+
+<div>
+<h1>HomeSync</h1>
+</div>
+
+</div>
+
+<p>Your family, all in one place. 💛</p>
+
+</header>
+
+
+<nav>
+
+<button class="nav-button active" onclick="showPage('today',this)">
+🏠 Today
+</button>
+
+<button class="nav-button" onclick="showPage('calendar',this)">
+📅 Calendar
+</button>
+
+<button class="nav-button" onclick="showPage('tasks',this)">
+✅ Tasks
+</button>
+
+<button class="nav-button" onclick="showPage('meals',this)">
+🍽 Meals
+</button>
+
+<button class="nav-button" onclick="showPage('grocery',this)">
+🛒 Grocery
+</button>
+
+</nav>
+
+
+<main>
+
+
+<!-- TODAY -->
+
+<section id="today">
+
+<div class="hero">
+
+<h2 id="todayGreeting">
+Good evening, family! 💛
+</h2>
+
+<p>
+Let's make today a little easier.
+</p>
+
+<div class="date-pill" id="todayDate"></div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+
+<h3>⏰ Today's Schedule</h3>
+
+<span id="eventCount"></span>
+
+</div>
+
+<div id="todayEvents"></div>
+
+</div>
+
+
+<div class="family-card ivory">
+
+<div class="family-name">
+👧 Ivory
+</div>
+
+<label class="task">
+
+<input type="checkbox" onchange="completeTask(this)">
+
+<span>Pick up toys</span>
+
+</label>
+
+<label class="task">
+
+<input type="checkbox" onchange="completeTask(this)">
+
+<span>Get ready for bed</span>
+
+</label>
+
+</div>
+
+
+<div class="family-card michael">
+
+<div class="family-name">
+👦 Michael
+</div>
+
+<label class="task">
+
+<input type="checkbox" onchange="completeTask(this)">
+
+<span>Eat dinner</span>
+
+</label>
+
+<label class="task">
+
+<input type="checkbox" onchange="completeTask(this)">
+
+<span>Bath</span>
+
+</label>
+
+<label class="task">
+
+<input type="checkbox" onchange="completeTask(this)">
+
+<span>Bedtime</span>
+
+</label>
+
+</div>
+
+</section>
+
+
+
+<!-- CALENDAR -->
+
+<section id="calendar" class="hidden">
+
+<div class="calendar-card">
+
+<div class="calendar-top">
+
+<button class="circle-button" onclick="changeMonth(-1)">
+‹
+</button>
+
+<div>
+
+<div class="month-title" id="monthTitle"></div>
+
+<div class="month-subtitle">
+Your family's month
+</div>
+
+</div>
+
+<button class="circle-button" onclick="changeMonth(1)">
+›
+</button>
+
+</div>
+
+
+<div class="calendar-add">
+
+<button class="add-button" onclick="openEventModal()">
+＋ Add Event
+</button>
+
+</div>
+
+
+<div class="weekdays">
+
+<div>Sun</div>
+<div>Mon</div>
+<div>Tue</div>
+<div>Wed</div>
+<div>Thu</div>
+<div>Fri</div>
+<div>Sat</div>
+
+</div>
+
+
+<div class="days" id="calendarDays"></div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+
+<h3>📋 Upcoming</h3>
+
+<span>Next events</span>
+
+</div>
+
+<div id="upcomingEvents"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- TASKS -->
+
+<section id="tasks" class="hidden">
+
+<div class="hero">
+
+<h2>✅ Family Tasks</h2>
+
+<p>
+Little things that keep the house moving.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+<h3>🏠 House</h3>
+</div>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Kitchen reset</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Living room pickup</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Start laundry</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Take out trash</span>
+</label>
+
+</div>
+
+
+<div class="family-card ivory">
+
+<div class="family-name">
+👧 Ivory's Tasks
+</div>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Put toys away</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Put clothes away</span>
+</label>
+
+</div>
+
+</section>
+
+
+
+<!-- MEALS -->
+
+<section id="meals" class="hidden">
+
+<div class="hero">
+
+<h2>🍽 Family Meals</h2>
+
+<p>
+Simple meals for the week.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="meal">
+
+<div class="meal-day">
+MON
+</div>
+
+<div class="meal-info">
+🍗 Chicken
+</div>
+
+</div>
+
+
+<div class="meal">
+
+<div class="meal-day">
+TUE
+</div>
+
+<div class="meal-info">
+🌮 Tacos
+</div>
+
+</div>
+
+
+<div class="meal">
+
+<div class="meal-day">
+WED
+</div>
+
+<div class="meal-info">
+🍝 Spaghetti
+</div>
+
+</div>
+
+
+<div class="meal">
+
+<div class="meal-day">
+THU
+</div>
+
+<div class="meal-info">
+🥪 Sandwiches
+</div>
+
+</div>
+
+
+<div class="meal">
+
+<div class="meal-day">
+FRI
+</div>
+
+<div class="meal-info">
+🍕 Pizza
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- GROCERY -->
+
+<section id="grocery" class="hidden">
+
+<div class="hero">
+
+<h2>🛒 Grocery List</h2>
+
+<p>
+Keep the shopping trip simple.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+<h3>🍓 Produce</h3>
+</div>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Bananas</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Strawberries</span>
+</label>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+<h3>🥛 Dairy</h3>
+</div>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Milk</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Greek yogurt</span>
+</label>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Cheese</span>
+</label>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+<h3>🍗 Meat</h3>
+</div>
+
+<label class="task">
+<input type="checkbox" onchange="completeTask(this)">
+<span>Chicken</span>
+</label>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- ADD EVENT MODAL -->
+
+<div class="modal" id="eventModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2 id="modalTitle">
+✨ Add Family Event
+</h2>
+
+<button class="close" onclick="closeEventModal()">
+×
+</button>
+
+</div>
+
+
+<label class="form-label">
+What is happening?
+</label>
+
+<input
+id="eventName"
+type="text"
+placeholder="Example: Ivory's school picture day"
+>
+
+
+<label class="form-label">
+Date
+</label>
+
+<input
+id="eventDate"
+type="date"
+>
+
+
+<label class="form-label">
+Time
+</label>
+
+<input
+id="eventTime"
+type="time"
+>
+
+
+<label class="form-label">
+Who is this for?
+</label>
+
+<div class="people">
+
+<label class="person-option">
+<input type="radio" name="person" value="ivory">
+👧 Ivory
+</label>
+
+<label class="person-option">
+<input type="radio" name="person" value="michael">
+👦 Michael
+</label>
+
+<label class="person-option">
+<input type="radio" name="person" value="mom">
+👩 Mom
+</label>
+
+<label class="person-option">
+<input type="radio" name="person" value="dad">
+👨 Dad
+</label>
+
+<label class="person-option">
+<input type="radio" name="person" value="family" checked>
+👨‍👩‍👧‍👦 Everyone
+</label>
+
+</div>
+
+
+<label class="form-label">
+🔁 Repeat
+</label>
+
+<select id="eventRepeat">
+
+<option value="none">
+Does not repeat
+</option>
+
+<option value="daily">
+Every day
+</option>
+
+<option value="weekly">
+Every week
+</option>
+
+<option value="monthly">
+Every month
+</option>
+
+</select>
+
+
+<label class="form-label">
+📝 Notes
+</label>
+
+<textarea
+id="eventNotes"
+placeholder="Anything the family needs to remember?"
+></textarea>
+
+
+<div class="modal-actions">
+
+<button class="cancel" onclick="closeEventModal()">
+Cancel
+</button>
+
+<button class="save" onclick="saveEvent()">
+💛 Save Event
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+let events =
+JSON.parse(
+localStorage.getItem("homesync_events") || "[]"
+);
+
+let viewDate = new Date();
+
+let editingId = null;
+
+
+const peopleNames = {
+
+ivory:"Ivory",
+
+michael:"Michael",
+
+mom:"Mom",
+
+dad:"Dad",
+
+family:"Everyone"
+
+};
+
+
+const eventIcons = {
+
+ivory:"👧",
+
+michael:"👦",
+
+mom:"👩",
+
+dad:"👨",
+
+family:"👨‍👩‍👧‍👦"
+
+};
+
+
+function localDateString(date){
+
+const y=date.getFullYear();
+
+const m=String(
+date.getMonth()+1
+).padStart(2,"0");
+
+const d=String(
+date.getDate()
+).padStart(2,"0");
+
+return `${y}-${m}-${d}`;
+
+}
+
+
+function formatDate(dateString){
+
+const d =
+new Date(
+dateString+"T12:00:00"
+);
+
+return d.toLocaleDateString(
+undefined,
+{
+weekday:"short",
+month:"short",
+day:"numeric"
+}
+);
+
+}
+
+
+function formatTime(time){
+
+if(!time)return "";
+
+const [h,m]=time.split(":");
+
+const d=new Date();
+
+d.setHours(
+Number(h),
+Number(m),
+0,
+0
+);
+
+return d.toLocaleTimeString(
+undefined,
+{
+hour:"numeric",
+minute:"2-digit"
+}
+);
+
+}
+
+
+function showPage(page,button){
+
+document
+.querySelectorAll("main section")
+.forEach(
+section =>
+section.classList.add("hidden")
+);
+
+document
+.getElementById(page)
+.classList.remove("hidden");
+
+document
+.querySelectorAll(".nav-button")
+.forEach(
+btn =>
+btn.classList.remove("active")
+);
+
+button.classList.add("active");
+
+
+if(page==="calendar")
+renderCalendar();
+
+if(page==="today")
+renderToday();
+
+}
+
+
+function completeTask(checkbox){
+
+const task =
+checkbox.closest(".task");
+
+task.classList.toggle(
+"done",
+checkbox.checked
+);
+
+}
+
+
+function saveEvents(){
+
+localStorage.setItem(
+"homesync_events",
+JSON.stringify(events)
+);
+
+}
+
+
+function changeMonth(amount){
+
+viewDate.setMonth(
+viewDate.getMonth()+amount
+);
+
+renderCalendar();
+
+}
+
+
+function renderCalendar(){
+
+const year =
+viewDate.getFullYear();
+
+const month =
+viewDate.getMonth();
+
+
+document
+.getElementById("monthTitle")
+.textContent =
+viewDate.toLocaleDateString(
+undefined,
+{
+month:"long",
+year:"numeric"
+}
+);
+
+
+const firstDay =
+new Date(
+year,
+month,
+1
+).getDay();
+
+
+const daysInMonth =
+new Date(
+year,
+month+1,
+0
+).getDate();
+
+
+const prevDays =
+new Date(
+year,
+month,
+0
+).getDate();
+
+
+const container =
+document.getElementById(
+"calendarDays"
+);
+
+container.innerHTML="";
+
+
+for(let i=0;i<42;i++){
+
+let dayNum =
+i-firstDay+1;
+
+let cellDate;
+
+let muted=false;
+
+
+if(dayNum<1){
+
+cellDate =
+new Date(
+year,
+month-1,
+prevDays+dayNum
+);
+
+muted=true;
+
+}
+
+else if(dayNum>daysInMonth){
+
+cellDate =
+new Date(
+year,
+month+1,
+dayNum-daysInMonth
+);
+
+muted=true;
+
+}
+
+else{
+
+cellDate =
+new Date(
+year,
+month,
+dayNum
+);
+
+}
+
+
+const dateStr =
+localDateString(
+cellDate
+);
+
+
+const day =
+document.createElement("div");
+
+
+day.className =
+"day"+
+(
+muted
+?" muted"
+:""
+)+
+(
+dateStr===
+localDateString(new Date())
+?" today"
+:""
+);
+
+
+day.onclick =
+() =>
+openEventModal(dateStr);
+
+
+const num =
+document.createElement("div");
+
+num.className =
+"day-number";
+
+num.textContent =
+cellDate.getDate();
+
+day.appendChild(num);
+
+
+events
+.filter(
+e=>e.date===dateStr
+)
+.sort(
+(a,b)=>
+(a.time||"")
+.localeCompare(
+b.time||""
+)
+)
+.slice(0,3)
+.forEach(e=>{
+
+const dot =
+document.createElement("div");
+
+dot.className =
+"event-dot "+e.person;
+
+dot.textContent =
+(e.time
+?
+formatTime(e.time)+" "
+:""
+)+
+e.name;
+
+dot.title=e.name;
+
+day.appendChild(dot);
+
+});
+
+
+container.appendChild(day);
+
+}
+
+
+renderUpcoming();
+
+}
+
+
+function renderUpcoming(){
+
+const box =
+document.getElementById(
+"upcomingEvents"
+);
+
+
+const today =
+localDateString(
+new Date()
+);
+
+
+const sorted =
+[...events]
+.filter(e=>e.date>=today)
+.sort(
+(a,b)=>
+(a.date+" "+(a.time||""))
+.localeCompare(
+b.date+" "+(b.time||"")
+)
+);
+
+
+if(!sorted.length){
+
+box.innerHTML =
+`
+<div class="empty">
+🌷 Your calendar is clear.
+<br>
+Add your first family event!
+</div>
+`;
+
+return;
+
+}
+
+
+box.innerHTML="";
+
+
+sorted
+.slice(0,10)
+.forEach(e=>{
+
+const date =
+new Date(
+e.date+"T12:00:00"
+);
+
+
+const row =
+document.createElement("div");
+
+row.className =
+"upcoming-item";
+
+
+row.innerHTML = `
+
+<div class="upcoming-date">
+
+<strong>
+${date.getDate()}
+</strong>
+
+<small>
+${date.toLocaleDateString(
+undefined,
+{month:"short"}
+).toUpperCase()}
+</small>
+
+</div>
+
+
+<div class="upcoming-info">
+
+<strong>
+${escapeHtml(e.name)}
+</strong>
+
+<small>
+${e.time
+?formatTime(e.time)
+:"All day"}
+•
+${peopleNames[e.person]}
+</small>
+
+</div>
+
+
+<button
+class="edit-button"
+onclick="editEvent('${e.id}')"
+>
+Edit
+</button>
+
+`;
+
+
+box.appendChild(row);
+
+});
+
+}
+
+
+function renderToday(){
+
+const today =
+localDateString(
+new Date()
+);
+
+
+const now =
+new Date();
+
+const hour =
+now.getHours();
+
+
+let greeting =
+"Good evening, family! 💛";
+
+
+if(hour<12)
+greeting =
+"Good morning, family! ☀️";
+
+else if(hour<18)
+greeting =
+"Good afternoon, family! 🌷";
+
+
+document
+.getElementById(
+"todayGreeting"
+)
+.textContent =
+greeting;
+
+
+document
+.getElementById(
+"todayDate"
+)
+.textContent =
+now.toLocaleDateString(
+undefined,
+{
+weekday:"long",
+month:"long",
+day:"numeric",
+year:"numeric"
+}
+);
+
+
+const box =
+document.getElementById(
+"todayEvents"
+);
+
+
+const todays =
+[...events]
+.filter(
+e=>e.date===today
+)
+.sort(
+(a,b)=>
+(a.time||"")
+.localeCompare(
+b.time||""
+)
+);
+
+
+document
+.getElementById(
+"eventCount"
+)
+.textContent =
+todays.length
+?
+todays.length+
+(
+todays.length===1
+?" event"
+:" events"
+)
+:"";
+
+
+if(!todays.length){
+
+box.innerHTML =
+`
+<div class="empty">
+
+🌿 Nothing scheduled yet.
+
+<br>
+
+Tap 📅 Calendar to add something.
+
+</div>
+`;
+
+return;
+
+}
+
+
+box.innerHTML="";
+
+
+todays.forEach(e=>{
+
+const row =
+document.createElement("div");
+
+row.className =
+"event";
+
+
+row.innerHTML = `
+
+<div class="event-time">
+
+${
+e.time
+?formatTime(e.time)
+:"All day"
+}
+
+</div>
+
+
+<div class="event-icon">
+
+${eventIcons[e.person]||"👨‍👩‍👧‍👦"}
+
+</div>
+
+
+<div class="event-info">
+
+<div class="event-name">
+
+${escapeHtml(e.name)}
+
+</div>
+
+<div class="event-person">
+
+${peopleNames[e.person]||"Everyone"}
+
+</div>
+
+</div>
+
+`;
+
+
+box.appendChild(row);
+
+});
+
+}
+
+
+function openEventModal(dateStr){
+
+editingId=null;
+
+
+document
+.getElementById(
+"modalTitle"
+)
+.textContent =
+"✨ Add Family Event";
+
+
+document
+.getElementById(
+"eventName"
+)
+.value="";
+
+
+document
+.getElementById(
+"eventDate"
+)
+.value =
+dateStr ||
+localDateString(
+new Date()
+);
+
+
+document
+.getElementById(
+"eventTime"
+)
+.value="";
+
+
+document
+.getElementById(
+"eventNotes"
+)
+.value="";
+
+
+document
+.getElementById(
+"eventRepeat"
+)
+.value="none";
+
+
+document
+.querySelector(
+'input[name="person"][value="family"]'
+)
+.checked=true;
+
+
+document
+.getElementById(
+"eventModal"
+)
+.classList.add("open");
+
+}
+
+
+function closeEventModal(){
+
+document
+.getElementById(
+"eventModal"
+)
+.classList.remove("open");
+
+}
+
+
+function saveEvent(){
+
+const name =
+document
+.getElementById(
+"eventName"
+)
+.value
+.trim();
+
+
+const date =
+document
+.getElementById(
+"eventDate"
+)
+.value;
+
+
+if(!name || !date){
+
+alert(
+"Please add an event name and date."
+);
+
+return;
+
+}
+
+
+const person =
+document
+.querySelector(
+'input[name="person"]:checked'
+)
+?.value ||
+"family";
+
+
+const time =
+document
+.getElementById(
+"eventTime"
+)
+.value;
+
+
+const notes =
+document
+.getElementById(
+"eventNotes"
+)
+.value
+.trim();
+
+
+const repeat =
+document
+.getElementById(
+"eventRepeat"
+)
+.value;
+
+
+if(editingId){
+
+const index =
+events.findIndex(
+e=>e.id===editingId
+);
+
+
+if(index>=0){
+
+events[index] = {
+
+...events[index],
+
+name,
+
+date,
+
+time,
+
+person,
+
+notes,
+
+repeat
+
+};
+
+}
+
+}
+
+else{
+
+const base = {
+
+name,
+
+date,
+
+time,
+
+person,
+
+notes,
+
+repeat
+
+};
+
+
+events.push({
+
+...base,
+
+id:
+crypto.randomUUID
+?
+crypto.randomUUID()
+:
+String(
+Date.now()
+)
+
+});
+
+
+if(repeat!=="none"){
+
+const start =
+new Date(
+date+"T12:00:00"
+);
+
+
+for(
+let i=1;
+i<=11;
+i++
+){
+
+const d =
+new Date(start);
+
+
+if(repeat==="daily")
+d.setDate(
+d.getDate()+i
+);
+
+
+if(repeat==="weekly")
+d.setDate(
+d.getDate()+7*i
+);
+
+
+if(repeat==="monthly")
+d.setMonth(
+d.getMonth()+i
+);
+
+
+events.push({
+
+...base,
+
+date:
+localDateString(d),
+
+id:
+crypto.randomUUID
+?
+crypto.randomUUID()
+:
+String(
+Date.now()+i
+)
+
+});
+
+}
+
+}
+
+}
+
+
+saveEvents();
+
+closeEventModal();
+
+renderCalendar();
+
+renderToday();
+
+}
+
+
+function editEvent(id){
+
+const e =
+events.find(
+x=>x.id===id
+);
+
+
+if(!e)return;
+
+
+editingId=id;
+
+
+document
+.getElementById(
+"modalTitle"
+)
+.textContent =
+"✏️ Edit Event";
+
+
+document
+.getElementById(
+"eventName"
+)
+.value =
+e.name;
+
+
+document
+.getElementById(
+"eventDate"
+)
+.value =
+e.date;
+
+
+document
+.getElementById(
+"eventTime"
+)
+.value =
+e.time||"";
+
+
+document
+.getElementById(
+"eventNotes"
+)
+.value =
+e.notes||"";
+
+
+document
+.getElementById(
+"eventRepeat"
+)
+.value="none";
+
+
+const radio =
+document.querySelector(
+`input[name="person"][value="${e.person}"]`
+);
+
+
+if(radio)
+radio.checked=true;
+
+
+document
+.getElementById(
+"eventModal"
+)
+.classList.add("open");
+
+}
+
+
+function escapeHtml(text){
+
+return String(text)
+.replace(
+/[&<>"']/g,
+m=>({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+}[m])
+);
+
+}
+
+
+/* CLOSE MODAL WHEN TAPPING OUTSIDE */
+
+document
+.getElementById("eventModal")
+.addEventListener(
+"click",
+function(e){
+
+if(e.target===this)
+closeEventModal();
+
+}
+);
+
+
+renderCalendar();
+
+renderToday();
+
+</script>
+
+</body>
+</html>
